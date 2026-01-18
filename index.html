@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Squad Pro</title>
+    <style>
+        :root {
+            --bg: #0f172a; --card: #1e293b; --text: #f8fafc;
+            --primary: #38bdf8; --accent: #f472b6;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 50px; }
+        header { background: var(--card); padding: 20px; text-align: center; border-bottom: 2px solid var(--primary); }
+        .container { max-width: 500px; margin: auto; padding: 15px; }
+        .card { background: var(--card); border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.3); }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; background: #334155; color: white; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; border-radius: 8px; border: none; background: var(--primary); color: var(--bg); font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { opacity: 0.8; transform: scale(0.98); }
+        #chat-box { height: 250px; overflow-y: auto; background: #0f172a; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 14px; }
+        #members-sidebar { position: fixed; top: 0; left: -280px; width: 260px; height: 100%; background: #1e293b; z-index: 999; transition: 0.4s; padding: 20px; border-right: 2px solid var(--primary); }
+        .member-item { display: flex; align-items: center; margin-bottom: 15px; padding: 5px; border-bottom: 1px solid #334155; }
+        .member-img { width: 35px; height: 35px; border-radius: 50%; margin-right: 12px; border: 2px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div id="members-sidebar">
+        <h2 style="color: var(--primary);">Family Members</h2>
+        <div id="members-list"></div>
+        <button onclick="toggleMembers()" style="background: var(--accent); margin-top: 20px;">Funga Menu</button>
+    </div>
+
+    <div id="member-icon" onclick="toggleMembers()" style="position: fixed; top: 15px; left: 15px; cursor: pointer; z-index: 1000; font-size: 24px; background: var(--primary); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);">👥</div>
+
+    <div id="auth-container" class="container" style="text-align: center; margin-top: 100px;">
+        <div class="card">
+            <h1 style="color: var(--primary);">One Family Squad</h1>
+            <p>Ungana na familia yako sasa</p>
+            <button onclick="ingiaNaGoogle()" style="background: white; color: black; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20"> Ingia na Google
+            </button>
+        </div>
+    </div>
+
+    <div id="main-app" class="container" style="display: none;">
+        <header style="border-radius: 0 0 20px 20px; margin-bottom: 20px;">
+            <h2 style="margin:0">Family Dashboard</h2>
+        </header>
+
+        <div class="card">
+            <h3 style="color: var(--primary); margin-top:0">Salio la Akiba</h3>
+            <h1 id="salio-namba" style="font-size: 40px; margin: 10px 0;">0</h1>
+            <input type="number" id="kiasi" placeholder="Ingiza Kiasi (Tsh)">
+            <button onclick="hifadhiTaarifa()">Update Salio</button>
+        </div>
+
+        <div class="card">
+            <h3 style="color: var(--primary);">Kalenda ya Familia</h3>
+            <input type="text" id="event-title" placeholder="Jina la Tukio">
+            <input type="date" id="event-date">
+            <button onclick="hifadhiTukio()">Hifadhi Tukio</button>
+            <ul id="event-list" style="padding:0; margin-top:15px; list-style:none;"></ul>
+        </div>
+
+        <div class="card">
+            <h3 style="color: var(--primary);">Chat ya Familia</h3>
+            <div id="chat-box"></div>
+            <div style="display: flex; gap: 5px;">
+                <input type="text" id="chat-input" placeholder="Andika ujumbe...">
+                <button onclick="tumaUjumbe()" style="width: 80px;">Tuma</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
